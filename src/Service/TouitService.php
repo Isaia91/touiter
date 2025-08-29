@@ -76,4 +76,32 @@ class TouitService
         $this->em->remove($touit);
         $this->em->flush();
     }
+
+    public function update(int $id, array $data, bool $partial = false): Touit
+    {
+        $touit = $this->get($id); // lève 404 si absent
+
+        // PATCH = partiel ; PUT = complet (champs requis)
+        if (!$partial) {
+            if (!isset($data['contenu'], $data['author'])) {
+                throw new BadRequestHttpException('Missing required fields (contenu, author)');
+            }
+        }
+
+        if (array_key_exists('contenu', $data)) {
+            $touit->setContenu((string)$data['contenu']);
+        }
+        if (array_key_exists('author', $data)) {
+            $touit->setAuthor((string)$data['author']);
+        }
+
+        // Validation
+        $errors = $this->validator->validate($touit);
+        if (count($errors) > 0) {
+            throw new BadRequestHttpException((string)$errors);
+        }
+
+        $this->em->flush();
+        return $touit;
+    }
 }

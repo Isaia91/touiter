@@ -75,4 +75,17 @@
                 $this->service->delete($id);
                 return $this->json(null, 204);
             }
+
+            #[Route('/modif/{id}', methods:['PUT'])]
+            public function put(int $id, Request $request)
+            {
+                $json = $request->getContent();
+                if (!$json) throw new BadRequestHttpException('Empty body');
+
+                $data = json_decode($json, true);
+                if (!is_array($data)) throw new BadRequestHttpException('Invalid JSON');
+
+                $updated = $this->service->update($id, $data, partial:false);
+                return $this->json($updated, 200);
+            }
         }

@@ -31,6 +31,8 @@ security:
       jwt: ~
 
   access_control:
+    - { path: ^/api/token/refresh$, roles: PUBLIC_ACCESS, methods: [ POST ] }
     - { path: ^/api/touits$, roles: PUBLIC_ACCESS, methods: [GET] }
     - { path: ^/api/touits/\d+$, roles: PUBLIC_ACCESS, methods: [GET] }
     - { path: ^/api/touits, roles: IS_AUTHENTICATED_FULLY, methods: [POST, DELETE] }
+    - { path: ^/api/touits/modif/\d+$, roles: IS_AUTHENTICATED_FULLY, methods: [ PUT, PATCH ] }

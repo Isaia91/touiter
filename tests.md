@@ -102,6 +102,24 @@ curl --location --request DELETE 'http://127.0.0.1:8000/api/touits/5' --header '
 ```
 
 ---
+---
+
+### Modifier un touit (nécessite JWT)
+```bash
+curl --location --request DELETE 'http://127.0.0.1:8000/api/modif/touits/6' --header 'Authorization: Bearer <JWT_TOKEN>'
+```
+
+**Avec token → 200 Ok :**
+```json
+{
+  "id": 6,
+  "contenu": "Texte final",
+  "author": "Isaia",
+  "createdAt": "2025-08-29T04:29:16+00:00"
+}
+```
+
+---
 
 ### Authentification (login)
 ```bash

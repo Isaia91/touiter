@@ -2,12 +2,6 @@ api_login_check:
     path: /api/login_check
     methods: [POST]
 
-gesdinet_jwt_refresh_token:
-    path: /api/token/refresh
-    controller: Gesdinet\JWTRefreshTokenBundle\Controller\RefreshTokenAction
-    methods: [POST]
-
-
 controllers:
     resource: ../src/Controller/
     type: attribute
