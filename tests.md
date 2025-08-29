@@ -118,6 +118,13 @@ curl --location --request DELETE 'http://127.0.0.1:8000/api/modif/touits/6' --he
   "createdAt": "2025-08-29T04:29:16+00:00"
 }
 ```
+**Sans token → 401 NOK :**
+```json
+{
+  "code": 401,
+  "message": "JWT Token not found"
+}
+```
 
 ---
 
